@@ -108,36 +108,79 @@ The Advanced Tab of a profile is used to configure the modem in different ways f
 
 <img width="719" height="547" alt="image" src="https://github.com/user-attachments/assets/b34cb653-6f36-422b-98dc-894b58be7ccb" />
 
-Force to PPP Protocol
+**Force to PPP Protocol**
 When this is enabled the modem will not use it's normal protocol, such as MBIM or QMI, when connecting but will use the slower PPP protocol. This is used when debugging certain connection problems with new modems.
 
-Connection Delay
+**Connection Delay**
 This is a delay in the connection process that may be needed by some modems while they are connecting. Seldom used or needed these days.
 
-No DHCP for QMI Modems
+**No DHCP for QMI Modems**
 Setting this to Yes will force QMI modems to not use the modem's DHCP but to get that information elsewhere. This can make some QMI modems connect better.
 
-Lock Connection to a Provider
+**Lock Connection to a Provider**
 This is used to stop a modem from Roaming while it is choosing a tower and ISP. You must know the Country and Network code of your ISP to use this.
 
-Custom DNS Server
+**Custom DNS Server**
 You can enter the IP Address for up to 4 DNS Servers that will be used instead of those provided by your ISP when the modem connects.
 
-Enable Connection Logging
+**Enable Connection Logging**
 This will show the response to the AT Commands used during the connection process in the System Log. Used for debugging connection problems.
 
-Enable Load Balancing at Connection
+**Enable Load Balancing at Connection**
 By default Load Balancing of the modems is disabled as it is not needed for a single modem. If you are using dual modems then this must be enabled to use Load Balancing with them.
 
-Enable Custom AT Startup Command at Connection
+**Enable Custom AT Startup Command at Connection**
 This allows executing an AT Command immediately after the modem has connected.
 
-Custom AT Startup Command
+**Custom AT Startup Command**
 The AT Command to be executed.
 
-Modem Interface Selection
+**Modem Interface Selection**
 This selection is only used in a Custom Profile and is for the use of dual modems. It should be left as Auto when using a single modem. This is used to specify which WAN interface (WAN1 or WAN2) a modem/SIM combination should use when it is detected and connected.
 
 In Auto mode the first modem detected is assigned WAN1 and the second WAN2. When using dual modems this causes a problem because, after rebooting, you can not know which modem will be detected first. Load Balancing requires that you know which modem is using WAN1 and which modem is using WAN2. By specifying which modem/SIM combination will use WAN1 and which one will use WAN2 you can always know which interface is used by which modem.
 
 As always, when making changes to the Advanced Tab click on Save&Apply; to save the changes.
+
+## Configuring the Connection Monitoring Tab
+
+The Connection Monitoring Tab of a profile is used to enable and set up Connection Monitoring for the modem's connection. This will be used to detect when the connection fails and to take certain steps after that happens.
+
+<img width="692" height="228" alt="image" src="https://github.com/user-attachments/assets/240dec28-047c-4a88-bcd1-1f62ac0f8ce7" />
+
+By default, Connection Monitoring is disabled and when you enable it you will show a number of fields that are used for this process. The type of enabling that you choose determines what is done when the connection goes down.
+
+* Enabled - log that a disconnection has occurred in the System Log but take no other action.
+* Enabled with Router Reboot - reboot the router if a disconnection occurrs.
+* Enabled with Modem Reconnect - try to reconnect the modem using various methods if a disconnect occurrs.
+* Enabled with Power Toggle or Modem Reconnect - if supported, power toggle the modem to force a reconnect. Otherwise use other methods to reconnect the modem.
+
+<img width="1022" height="552" alt="image" src="https://github.com/user-attachments/assets/cf562421-a5de-4ce1-af9b-45e429078b53" />
+
+The connection is monitored by pinging a specified site and seeing if there is a response to this ping. Multiple pings can be used and you can customize the ping test to suit your particular connection.
+
+**Tracking Reliability**
+It is possible to ping multiple sites in this process and this is the number of those sites that must respond in order to say that the connection is up.
+
+**Ping Count**
+The number of pings sent to a site during each test.
+
+**Ping Interval**
+The amount of time between sending the pings to a site.
+
+**Ping Timeout**
+The number of seconds to wait for a response to a ping test.
+
+**Ping Packet Size**
+Size of each ping packet.
+
+**Interface Down**
+The number of failed ping tests in a row before the connection is said to be down.
+
+**Interface Up**
+The number of successful ping tests in a row before the connection is said to be up.
+
+**Tracking IP**
+The IP Address of a site or sites that you wish to ping to determine if the connection is up or down. There must be at least one Tracking IP for Connection Monitoring to work.
+
+The default values will most in most cases but some connections may require changes to suit their specific situation and to eleminate false disconnections.
