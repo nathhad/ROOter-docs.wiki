@@ -142,7 +142,7 @@ In Auto mode the first modem detected is assigned WAN1 and the second WAN2. When
 
 As always, when making changes to the Advanced Tab click on Save&Apply; to save the changes.
 
-## Configuring the Connection Monitoring Tab
+### Configuring the Connection Monitoring Tab
 
 The Connection Monitoring Tab of a profile is used to enable and set up Connection Monitoring for the modem's connection. This will be used to detect when the connection fails and to take certain steps after that happens.
 
